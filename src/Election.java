@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Election {
@@ -7,7 +8,7 @@ public class Election {
     private boolean isElectionClosed;
 
     public Election() {
-        candidates = new HashMap<>();
+        candidates = new LinkedHashMap<>();
         voters = new HashMap<>();
         isElectionClosed = false;
         initializeData();
