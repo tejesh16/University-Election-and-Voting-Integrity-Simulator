@@ -1,6 +1,8 @@
 import java.util.Scanner;
 
 public class Main {
+    private static final String AUTHORITY_PIN = "1234";
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Election election = new Election();
@@ -14,7 +16,7 @@ public class Main {
         while (true) {
             System.out.println("\n--- Select Your Role ---");
             System.out.println("1. Voter");
-            System.out.println("2. Election Authority");
+            System.out.println("2. Election Authority (Conductor)");
             System.out.println("3. Exit Simulator");
             System.out.print("Enter your choice (1-3): ");
 
@@ -25,7 +27,13 @@ public class Main {
                     handleVoterMenu(scanner, votingManager);
                     break;
                 case "2":
-                    handleAuthorityMenu(scanner, election, votingManager, resultAnalyzer);
+                    System.out.print("Enter Authority PIN: ");
+                    String enteredPin = scanner.nextLine().trim();
+                    if (AUTHORITY_PIN.equals(enteredPin)) {
+                        handleAuthorityMenu(scanner, election, votingManager, resultAnalyzer);
+                    } else {
+                        System.out.println("Access Denied: Incorrect Authority PIN.");
+                    }
                     break;
                 case "3":
                     System.out.println("Exiting University Voting Simulator. Goodbye!");
