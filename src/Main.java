@@ -16,7 +16,7 @@ public class Main {
         while (true) {
             System.out.println("\n--- Select Your Role ---");
             System.out.println("1. Voter");
-            System.out.println("2. Election Authority (Conductor)");
+            System.out.println("2. Election Authority");
             System.out.println("3. Exit Simulator");
             System.out.print("Enter your choice (1-3): ");
 
